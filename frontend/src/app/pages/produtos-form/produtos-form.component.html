@@ -1,0 +1,27 @@
+<po-page-default [p-title]="titulo()">
+  <form [formGroup]="form" class="po-row">
+    <div class="po-md-12">
+      <po-input p-label="Nome" formControlName="nome" p-required="true"></po-input>
+      <div class="erro-campo" *ngIf="form.get('nome')?.touched && form.get('nome')?.hasError('required')">Nome é obrigatório</div>
+      <div class="erro-campo" *ngIf="form.get('nome')?.touched && form.get('nome')?.hasError('minlength')">Informe no mínimo 2 caracteres</div>
+    </div>
+    <div class="po-md-12">
+      <po-textarea p-label="Descrição" formControlName="descricao"></po-textarea>
+    </div>
+    <div class="po-md-6">
+      <po-decimal p-label="Preço" formControlName="preco" [p-decimals-length]="2" p-locale="pt-BR" p-required="true"></po-decimal>
+      <div class="erro-campo" *ngIf="form.get('preco')?.touched && form.get('preco')?.hasError('required')">Preço é obrigatório</div>
+      <div class="erro-campo" *ngIf="form.get('preco')?.touched && form.get('preco')?.hasError('min')">Preço deve ser maior ou igual a 0</div>
+    </div>
+    <div class="po-md-6">
+      <po-number p-label="Quantidade" formControlName="quantidade" p-required="true"></po-number>
+      <div class="erro-campo" *ngIf="form.get('quantidade')?.touched && form.get('quantidade')?.hasError('required')">Quantidade é obrigatória</div>
+      <div class="erro-campo" *ngIf="form.get('quantidade')?.touched && form.get('quantidade')?.hasError('min')">Quantidade deve ser maior ou igual a 0</div>
+    </div>
+
+    <div class="po-md-12 botoes">
+      <po-button p-label="Salvar" p-kind="primary" (p-click)="salvar()"></po-button>
+      <po-button p-label="Voltar" p-kind="secondary" (p-click)="cancelar()"></po-button>
+    </div>
+  </form>
+</po-page-default>

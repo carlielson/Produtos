@@ -1,0 +1,41 @@
+########################################
+# Root .gitignore (frontend + backend)
+########################################
+
+# OS/gerais
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.temp
+.env*
+
+# IDEs
+.idea/
+*.suo
+*.user
+*.sln.docstates
+
+########################################
+# Backend (.NET)
+########################################
+backend/Produtos.Api/bin/
+backend/Produtos.Api/obj/
+backend/Produtos.Api/.vs/
+backend/Produtos.Api/TestResults/
+
+########################################
+# Frontend (Angular)
+########################################
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+# Optional caches
+frontend/.cache/
+
+# Build outputs genéricos
+**/bin/
+**/obj/

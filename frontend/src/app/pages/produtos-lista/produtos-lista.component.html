@@ -1,0 +1,21 @@
+<po-page-default p-title="Produtos" [p-actions]="acoesPagina">
+
+  <po-table
+    [p-items]="produtos()"
+    [p-loading]="carregando()"
+    [p-actions]="acaoTabela"
+    [p-actions-right]="true"
+    [p-literals]="literalsTabela"
+    [p-columns]="[
+      { property: 'nome', label: 'Nome' },
+      { property: 'descricao', label: 'Descrição' },
+      { property: 'preco', label: 'Preço', type: 'currency', format: 'BRL' },
+      { property: 'quantidade', label: 'Quantidade' },
+      { property: 'criadoEm', label: 'Criado em', type: 'dateTime', format: 'dd/MM/yyyy HH:mm' }
+    ]"
+  >
+    
+  </po-table>
+
+  <div *ngIf="erro()" class="erro">{{ erro() }}</div>
+</po-page-default>
